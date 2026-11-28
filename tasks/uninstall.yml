@@ -41,6 +41,7 @@
               {{ exim_relay_container_network }}
           register: exim_relay_network_deletion_result
           changed_when: exim_relay_container_network in exim_relay_network_deletion_result.stdout
+          failed_when: exim_relay_network_deletion_result.rc != 0 and 'not found' not in exim_relay_network_deletion_result.stderr
 
     - name: Ensure exim-relay path does not exist
       ansible.builtin.file:
