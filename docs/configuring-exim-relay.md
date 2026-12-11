@@ -115,6 +115,26 @@ exim_relay_relay_auth_password: "PASSWORD_FOR_THE_RELAY_HERE"
 > [!NOTE]
 > Port 465 is set automatically when `exim_relay_relay_protocol: "smtps"` is used. You can still override `exim_relay_relay_host_port` explicitly if your provider uses a non-standard port.
 
+### Skipping IPv6 when delivering email (optional)
+
+By default, exim-relay looks up both IPv6 and IPv4 addresses of mail servers. If your server or container network has no IPv6 connectivity, you may see `Network unreachable` messages for IPv6 addresses in the logs before delivery falls back to IPv4.
+
+To make exim-relay only look up IPv4 addresses, add the following configuration to your `vars.yml` file:
+
+```yaml
+exim_relay_dns_ipv4_lookup: ["*"]
+```
+
+This also affects sender address verification, so exim-relay may reject emails whose sender domain's mail servers only have IPv6 addresses.
+
+You can also do this for specific hosts only:
+
+```yaml
+exim_relay_dns_ipv4_lookup: ["*.google.com"]
+```
+
+**Note**: entries match the hostnames of mail servers (the relay host or the `MX` hosts of the recipient's domain). To skip IPv6 when delivering directly to Gmail, you need to use `*.google.com` (where its `MX` hosts are), not `gmail.com`.
+
 ## Installing
 
 After configuring the playbook, run the installation command of your playbook as below:
