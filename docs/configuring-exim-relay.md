@@ -117,7 +117,9 @@ exim_relay_relay_auth_password: "PASSWORD_FOR_THE_RELAY_HERE"
 
 ### Skipping IPv6 when delivering email (optional)
 
-By default, exim-relay looks up both IPv6 and IPv4 addresses of mail servers. If your server or container network has no IPv6 connectivity, you may see `Network unreachable` messages for IPv6 addresses in the logs before delivery falls back to IPv4.
+If IPv6 is not enabled for container networks (see `devture_systemd_docker_base_ipv6_enabled`), exim-relay only looks up IPv4 addresses of mail servers by default, unless it uses the `host` network or additional container networks. To make it look up IPv6 addresses anyway, use `exim_relay_dns_ipv4_lookup: []`.
+
+Otherwise, exim-relay looks up both IPv6 and IPv4 addresses. If your server has no IPv6 connectivity, you may see `Network unreachable` messages for IPv6 addresses in the logs before delivery falls back to IPv4.
 
 To make exim-relay only look up IPv4 addresses, add the following configuration to your `vars.yml` file:
 
